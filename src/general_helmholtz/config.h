@@ -216,11 +216,8 @@ f22_struct new_func(uint comp, double delta, double tau){ \
     res.f_12 = nan(""); \
     return res; \
   } \
-  try{ \
-    return table.at(std::make_tuple(comp, delta, tau)); \
-  } \
-  catch(std::out_of_range const&){ \
-  } \
+  auto memo_it = table.find(std::make_tuple(comp, delta, tau)); \
+  if(memo_it != table.end()) return memo_it->second; \
   if(table.size() > MAX_MEMO_PROP) table.clear(); \
   f22_struct *res_ptr; \
   res_ptr = &table[std::make_tuple(comp, delta, tau)]; \
