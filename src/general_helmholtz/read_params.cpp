@@ -12,11 +12,10 @@ std::unordered_map<std::string, uint> cindex;
 std::vector<parameters_struct> cdata;
 
 uint read_params(std::string comp, std::string data_path){
-    try{
-        return cindex.at(comp);
-    }
-    catch(std::out_of_range const&){
-    } // not read yet
+    {
+    auto memo_it = cindex.find(comp);
+    if (memo_it != cindex.end()) return memo_it->second;
+  } // not read yet
     ASL *asl;
     std::ostringstream 
         nl_file_path, 

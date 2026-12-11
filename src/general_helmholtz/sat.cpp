@@ -341,10 +341,9 @@ f12_struct sat_delta_l(uint comp, double tau){
   if (tau <= tau_c(comp)){
     tau = tau_c(comp);
   }
-  try{
-    return memo_table_sat_delta_l.at(std::make_tuple(comp, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_sat_delta_l.find(std::make_tuple(comp, tau));
+    if (memo_it != memo_table_sat_delta_l.end()) return memo_it->second;
   }
   cache_sat_delta_with_derivs(comp, tau);
   return memo_table_sat_delta_l.at(std::make_tuple(comp, tau));
@@ -361,10 +360,9 @@ f12_struct sat_delta_v(uint comp, double tau){
   if (tau <= tau_c(comp)){
     tau = tau_c(comp);
   }
-  try{
-    return memo_table_sat_delta_v.at(std::make_tuple(comp, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_sat_delta_v.find(std::make_tuple(comp, tau));
+    if (memo_it != memo_table_sat_delta_v.end()) return memo_it->second;
   }
   cache_sat_delta_with_derivs(comp, tau);
   return memo_table_sat_delta_v.at(std::make_tuple(comp, tau));
@@ -382,10 +380,9 @@ f12_struct sat_p(uint comp, double tau){
   if (tau <= tau_c(comp)){
     tau = tau_c(comp);
   }
-  try{
-    return memo_table_sat_p.at(std::make_tuple(comp, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_sat_p.find(std::make_tuple(comp, tau));
+    if (memo_it != memo_table_sat_p.end()) return memo_it->second;
   }
   cache_sat_delta_with_derivs(comp, tau);
   return memo_table_sat_p.at(std::make_tuple(comp, tau));
@@ -440,10 +437,9 @@ public:
 
 // Solve for tau sat, calculate derivatives and cache results.
 f12_struct sat_tau(uint comp, double pr){
-  try{
-    return memo_table_sat_tau.at(std::make_tuple(comp, pr));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_sat_tau.find(std::make_tuple(comp, pr));
+    if (memo_it != memo_table_sat_tau.end()) return memo_it->second;
   }
   double tau;
   deltav_functor fp(comp);

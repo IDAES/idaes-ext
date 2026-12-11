@@ -162,10 +162,9 @@ void delta_vapor2(uint comp, double pr, double tau, f22_struct *out){
 }
 
 f22_struct memo2_delta_liquid(uint comp, double pr, double tau){
-  try{
-    return memo_table_delta_liquid2.at(std::make_tuple(comp, pr, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_delta_liquid2.find(std::make_tuple(comp, pr, tau));
+    if (memo_it != memo_table_delta_liquid2.end()) return memo_it->second;
   }
   if(memo_table_delta_liquid2.size() > MAX_MEMO_PROP) memo_table_delta_liquid2.clear();
   f22_struct *yvec_ptr = &memo_table_delta_liquid2[std::make_tuple(comp, pr, tau)];
@@ -174,10 +173,9 @@ f22_struct memo2_delta_liquid(uint comp, double pr, double tau){
 }
 
 f22_struct memo2_delta_vapor(uint comp, double pr, double tau){
-  try{
-    return memo_table_delta_vapor2.at(std::make_tuple(comp, pr, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_delta_vapor2.find(std::make_tuple(comp, pr, tau));
+    if (memo_it != memo_table_delta_vapor2.end()) return memo_it->second;
   }
   if(memo_table_delta_vapor2.size() > MAX_MEMO_PROP) memo_table_delta_vapor2.clear();
   f22_struct *yvec_ptr = &memo_table_delta_vapor2[std::make_tuple(comp, pr, tau)];

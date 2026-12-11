@@ -56,10 +56,9 @@ f23_struct phi_resi(uint comp, double delta, double tau){
     tau = 1e-8;
   }
 
-  try{
-    return memo_table_phi_resi.at(std::make_tuple(comp, delta, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_phi_resi.find(std::make_tuple(comp, delta, tau));
+    if (memo_it != memo_table_phi_resi.end()) return memo_it->second;
   }
 
   real x[2] = {(real)delta, (real)tau};
@@ -108,10 +107,9 @@ f24_struct phi_resi4(uint comp, double delta, double tau){
     tau = 1e-8;
   }
 
-  try{
-    return memo_table_phi_resi4.at(std::make_tuple(comp, delta, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_phi_resi4.find(std::make_tuple(comp, delta, tau));
+    if (memo_it != memo_table_phi_resi4.end()) return memo_it->second;
   }
 
   real x[2] = {(real)delta, (real)tau};
@@ -174,10 +172,9 @@ f23_struct phi_ideal(uint comp, double delta, double tau){
   if (tau < 1e-2){
     tau = 1e-2;
   }
-  try{
-    return memo_table_phi_ideal.at(std::make_tuple(comp, delta, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_phi_ideal.find(std::make_tuple(comp, delta, tau));
+    if (memo_it != memo_table_phi_ideal.end()) return memo_it->second;
   }
   real x[2] = {(real)delta, (real)tau};
   f23_struct *res_ptr;
@@ -224,10 +221,9 @@ f24_struct phi_ideal4(uint comp, double delta, double tau){
   if (tau < 1e-2){
     tau = 1e-2;
   }
-  try{
-    return memo_table_phi_ideal4.at(std::make_tuple(comp, delta, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_phi_ideal4.find(std::make_tuple(comp, delta, tau));
+    if (memo_it != memo_table_phi_ideal4.end()) return memo_it->second;
   }
   real x[2] = {(real)delta, (real)tau};
   f24_struct *res_ptr;
@@ -337,10 +333,9 @@ f22_struct memo2_viscosity(uint comp, double delta, double tau){
   if (tau < 1e-2){
     tau = 1e-2;
   }
-  try{
-    return memo_table_viscosity.at(std::make_tuple(comp, delta, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_viscosity.find(std::make_tuple(comp, delta, tau));
+    if (memo_it != memo_table_viscosity.end()) return memo_it->second;
   }
   parameters_struct *dat = &cdata[comp];
   real x[2];
@@ -398,10 +393,9 @@ f22_struct memo2_thermal_conductivity(uint comp, double delta, double tau){
   if (tau < 1e-2){
     tau = 1e-2;
   }
-  try{
-    return memo_table_thermal_conductivity.at(std::make_tuple(comp, delta, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_thermal_conductivity.find(std::make_tuple(comp, delta, tau));
+    if (memo_it != memo_table_thermal_conductivity.end()) return memo_it->second;
   }
   parameters_struct *dat = &cdata[comp];
   real x[2];
@@ -458,10 +452,9 @@ f22_struct memo2_surface_tension(uint comp, double delta, double tau){
   if (tau < 1e-2){
     tau = 1e-2;
   }
-  try{
-    return memo_table_surface_tension.at(std::make_tuple(comp, delta, tau));
-  }
-  catch(std::out_of_range const&){
+  {
+    auto memo_it = memo_table_surface_tension.find(std::make_tuple(comp, delta, tau));
+    if (memo_it != memo_table_surface_tension.end()) return memo_it->second;
   }
   real x[1] = {(real)tau};
   f22_struct *res_ptr;
